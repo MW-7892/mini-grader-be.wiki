@@ -33,7 +33,7 @@ It will create a binary in `<project_root>/migrator`. Use that to call for datab
 ```
 ./migrator down
 ```
-* To create migration, use this command. Note the the `-dir` should points to the migrations folder (or things can get messy).
+* To create migration, use this command. 
 ```
 ./migrator create <migration_name>
 ```
