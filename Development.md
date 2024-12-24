@@ -2,7 +2,7 @@
 
 This section will try to explain the structure of the code for development purposes.
 
-Keep in mind that I am an amateur developer, and this is the structure that I came up by my understanding of "best practices"
+Keep in mind that I am an amateur developer, and this is the structure that I came up by my understanding of "best practices," and also my convenience
 
 * `internal`: Main infrastructure of the backend
     * `internal/services`: This part takes data from controllers to process them. Models can only be called from this layer.
@@ -47,9 +47,9 @@ scripts/genSchema.sh
 
 ## 💻 Workflow of Model Creation
 * The communication of this backend is (Database → Models → Services → Resolvers → GraphQL)
-* You first make a model in the models folder with functions to create, updte, or delete, or anything that has to do with the database communication.
-* Next, make a new GQL model in the `graph/schema` for the API layer, generate the types using `scripts/genSchema.sh`.
-* Make a model service file to connect the GQL layer with the model layer. Note that since the GQL model type and GORM model type is not compatible (somehow, kind of a pain in the neck tbh), you should also define a function to convert these models from or to each other. The service layer shouldn't communicate with the database directly.
+* You first make a model in the models folder with functions to create, update, or delete, or anything that has to do with the database communication.
+* Next, make a new GQL model in the `graph/schema` for the API layer, add the gorm tag using `@gorm` directive, then generate the types using `scripts/genSchema.sh`.
+* Make a model service file to connect the GQL layer with the model layer.
 * Then, you can call this service function from resolvers. Done!
 * For naming convention, try to use the same name for every layer (resolvers, services, models).
 
